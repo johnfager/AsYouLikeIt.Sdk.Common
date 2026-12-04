@@ -110,6 +110,24 @@ namespace AsYouLikeIt.Sdk.UnitTests
         }
 
         [Fact]
+        public void GetDistance_LongDistance_MatchesPreviousFormula()
+        {
+            // value produced by the previous spherical-law-of-cosines implementation
+            var miles = DistanceCalculator.GetDistance(40, -74, 51, 0);
+
+            Assert.Equal(3507.7702724320247, miles, 6);
+        }
+
+        [Fact]
+        public void GetDistance_ShortDistance_IsAccurate()
+        {
+            // 0.001 degrees of latitude is about 0.0691 statute miles
+            var miles = DistanceCalculator.GetDistance(38.8977, -77.0365, 38.8987, -77.0365);
+
+            Assert.Equal(0.0691, miles, 4);
+        }
+
+        [Fact]
         public void GetDistance_SamePoint_IsZeroNotNaN()
         {
             var distance = DistanceCalculator.GetDistance(38.8977, -77.0365, 38.8977, -77.0365);

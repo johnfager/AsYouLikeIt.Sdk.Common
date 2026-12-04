@@ -24,7 +24,7 @@ Every pull request adds one line under `Unreleased`, in the section that fits: A
 - `RemoveAccents` mapped lower-case ù, û, ü and ú to `o`; they now map to `u`.
 - `IntegerExtensions.PadToLength` padded to the wrong width (`5.PadToLength(3)` returned `05`).
 - `RandomGenerator` never produced the last two allowed characters, `RandomString` could emit `[`, and `RandomPassword` never reached its maximum length. It now uses a cryptographically secure generator.
-- `DistanceCalculator` returned statute miles when nautical miles were requested, and could return NaN for identical points.
+- `DistanceCalculator` returned statute miles when nautical miles were requested. It now uses the haversine formula, which stays accurate for short distances and returns 0 for identical points on every platform.
 - `MathEvaluator`: `%` now has the same precedence as `*` and `/`, `^` is right-associative, and `2--3` and scientific notation such as `1e-3` now evaluate.
 - `RegExPatterns.InvalidXmlCharacters` also matched commas, so `StripInvalidXmlCharacters` removed them.
 - `LeftWithoutBreakingWords` treated the letters `n` and `t` as whitespace.
