@@ -60,14 +60,15 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
         {
             double theta = lon1 - lon2;
             double dist = Math.Sin(deg2rad(lat1)) * Math.Sin(deg2rad(lat2)) + Math.Cos(deg2rad(lat1)) * Math.Cos(deg2rad(lat2)) * Math.Cos(deg2rad(theta));
-            dist = Math.Acos(dist);
+            // Floating-point error can push the cosine slightly outside [-1, 1], which makes Acos return NaN.
+            dist = Math.Acos(Math.Max(-1.0, Math.Min(1.0, dist)));
             dist = rad2deg(dist);
             dist = dist * 60 * 1.1515;
             if (distanceUnit == DistanceUnitOption.Kilometers)
             {
                 dist = dist * 1.609344;
             }
-            else if (distanceUnit == DistanceUnitOption.Kilometers)
+            else if (distanceUnit == DistanceUnitOption.NauticalMiles)
             {
                 dist = dist * 0.8684;
             }

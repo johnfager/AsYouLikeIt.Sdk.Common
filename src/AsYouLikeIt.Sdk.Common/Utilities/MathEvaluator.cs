@@ -60,29 +60,15 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
             {
                 // Examine the next character.
                 string ch = expr.Substring(pos, 1);
-                bool isDoubled = false;
-                try
-                {
-                    var ch2 = expr.Substring(pos + 1, 1);
-                    if (ch2 == ch)
-                    {
-                        isDoubled = true;
-                    }
-                }
-                catch { }
+                // Only a doubled % (as in a %%placeholder%%) is skipped. A doubled - or +
+                // is a binary operator followed by a unary one, as in 2--3.
+                bool isDoubled = ch == "%"
+                    && ((pos + 1 < expr_len && expr[pos + 1] == '%') || (pos > 0 && expr[pos - 1] == '%'));
 
-                if (pos > 0)
-                {
-                    try
-                    {
-                        var ch2 = expr.Substring(pos - 1, 1);
-                        if (ch2 == ch)
-                        {
-                            isDoubled = true;
-                        }
-                    }
-                    catch { }
-                }
+                // A + or - inside scientific notation (1e-3, 2.5E+4) belongs to the number.
+                bool isExponentSign = (ch == "+" || ch == "-") && pos >= 2
+                    && (expr[pos - 1] == 'e' || expr[pos - 1] == 'E')
+                    && (char.IsDigit(expr[pos - 2]) || expr[pos - 2] == '.');
 
                 // Assume we will not find an operator. In
                 // that case, the next operator will not
@@ -116,7 +102,7 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
                             "Too many close parentheses in '" +
                             expression + "'");
                 }
-                else if (parens == 0 && !isDoubled)
+                else if (parens == 0 && !isDoubled && !isExponentSign)
                 {
                     // See if this is an operator.
                     if ((ch == "^") || (ch == "*") ||
@@ -134,7 +120,8 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
                         switch (ch)
                         {
                             case "^":
-                                if (best_prec >= Precedence.Power)
+                                // strictly greater: keep the first ^ so that 2^3^2 = 2^(3^2), right-associative
+                                if (best_prec > Precedence.Power)
                                 {
                                     best_prec = Precedence.Power;
                                     best_pos = pos;
@@ -149,9 +136,10 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
                                 }
                                 break;
                             case "%":
-                                if (best_prec >= Precedence.Modulus)
+                                // % has the same precedence as * and /, evaluated left to right
+                                if (best_prec >= Precedence.Times)
                                 {
-                                    best_prec = Precedence.Modulus;
+                                    best_prec = Precedence.Times;
                                     best_pos = pos;
                                 }
                                 break;

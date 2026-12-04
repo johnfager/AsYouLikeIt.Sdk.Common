@@ -143,7 +143,7 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
         public static string AlphaNumericDashesUnderscoresPeriodsApostprohesSpaces = "[a-zA-Z0-9_\\-.' ]+";
 
         //[\x00-\x1f]
-        public const string InvalidXmlCharacters = "[\\x00-\\x08,\\x0B-\\x1F,\\x7F]";
+        public const string InvalidXmlCharacters = "[\\x00-\\x08\\x0B-\\x1F\\x7F]";
 
         public const string UrlOrBlank = @"^(|https?:\/\/[\w\-_]+(\.[\w\-_]+)+([\w\-\.,@?^=%&amp;:/~\+#]*[\w\-\@?^=%&amp;/~\+#])?)$";
 

@@ -25,7 +25,7 @@ namespace AsYouLikeIt.Sdk.Common.Utilities.DateHelpers
 
         HashSet<DateTime> GetEndingDates(DateTime startDate, DateTime endDate, bool trimIncompleteEndingTerms);
 
-        List<IDateRange> GetTermRanges(DateTime startDate, DateTime endDate, bool trimIncompleteEndingTerms, bool trimIncompleteStartingTerms);
+        List<IDateRange> GetTermRanges(DateTime startDate, DateTime endDate, bool trimIncompleteStartingTerms, bool trimIncompleteEndingTerms);
     }
 
     public enum DatePeriodType

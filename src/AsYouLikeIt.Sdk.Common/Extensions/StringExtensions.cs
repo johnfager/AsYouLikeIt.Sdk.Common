@@ -211,7 +211,7 @@ namespace AsYouLikeIt.Sdk.Common.Extensions
             input = Regex.Replace(input, "[öôóòõœ]", "o", RegexOptions.Compiled);
             input = Regex.Replace(input, "[ÓÔÖÒÕŒ]", "O", RegexOptions.Compiled);
 
-            input = Regex.Replace(input, "[ùûüú]", "o", RegexOptions.Compiled);
+            input = Regex.Replace(input, "[ùûüú]", "u", RegexOptions.Compiled);
             input = Regex.Replace(input, "[ÜÛÙÚ]", "U", RegexOptions.Compiled);
 
             input = Regex.Replace(input, "[ç]", "c", RegexOptions.Compiled);
@@ -343,7 +343,11 @@ namespace AsYouLikeIt.Sdk.Common.Extensions
             {
                 maxLength = 3;
             }
-            var pattern = "^[a-z][a-z0-9]{2," + maxLength.ToString() + "}$";
+            if (input.Length > maxLength)
+            {
+                return false;
+            }
+            var pattern = "^[a-z][a-z0-9]{2," + (maxLength - 1).ToString() + "}$";
             Match match = Regex.Match(input, pattern);
             return ((match.Success && (match.Index == 0)) && (match.Length == input.Length));
         }
@@ -605,11 +609,11 @@ namespace AsYouLikeIt.Sdk.Common.Extensions
             }
             if (Globals.StringDecryptorDelegate == null)
             {
-                throw new InvalidProgramException($"Must define {nameof(Globals.StringEncryptorDelegate)}.");
+                throw new InvalidProgramException($"Must define {nameof(Globals.StringDecryptorDelegate)}.");
             }
             else
             {
-                return Globals.StringEncryptorDelegate(helper);
+                return Globals.StringDecryptorDelegate(helper);
             }
         }
 
@@ -1076,7 +1080,7 @@ namespace AsYouLikeIt.Sdk.Common.Extensions
 
         private static bool IsWhitespace(this char character)
         {
-            return character == ' ' || character == 'n' || character == 't';
+            return char.IsWhiteSpace(character);
         }
 
         public static string TruncateToWordWithEllipses(this string input, int maxChars, bool useThreePeriods = false)

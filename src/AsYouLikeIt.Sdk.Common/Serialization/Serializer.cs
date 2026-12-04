@@ -47,7 +47,7 @@ namespace AsYouLikeIt.Sdk.Common.Serialization
         {
             var options = new JsonSerializerOptions(jsonSerializerOptions);
             options.WriteIndented = indented;
-            return JsonSerializer.Serialize(obj, jsonSerializerOptions);
+            return JsonSerializer.Serialize(obj, options);
         }
 
         public static string SerializeJsonToXml(string json, string rootNode)

@@ -41,7 +41,6 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
             using (var sr = new StreamReader(fi.FullName))
             {
                 StreamWriter sw;
-                var outputFileName = fi.FullName.Substring(0, fi.FullName.Length - fi.Extension.Length);
 
                 var fiOut = new FileInfo(GetFileIndexFullName(fi.FullName, fi.Extension, fileIndex));
                 if (fiOut.Exists)
@@ -82,7 +81,7 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
                         {
                             // complete the old stream
                             sw.Dispose();
-                            list.Add(outputFileName);
+                            list.Add(fiOut.FullName);
                             // redo the stream and counters
                             fileIndex++;
                             currentOutputRow = 0;
@@ -105,7 +104,7 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
                 } while (sr.Peek() != -1);
 
                 sw.Dispose();
-                list.Add(outputFileName);
+                list.Add(fiOut.FullName);
             }
             return list;
         }

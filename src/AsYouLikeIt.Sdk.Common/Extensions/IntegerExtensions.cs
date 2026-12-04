@@ -27,7 +27,7 @@ namespace AsYouLikeIt.Sdk.Common.Extensions
             {
                 // calculate the amount of padding needed and output
                 var needed = length - l;
-                return s.PadLeft(needed, '0');
+                return s.PadLeft(length, '0');
             }
         }
 
