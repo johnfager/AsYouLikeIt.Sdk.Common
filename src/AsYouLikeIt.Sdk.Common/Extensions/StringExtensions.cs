@@ -199,29 +199,29 @@ namespace AsYouLikeIt.Sdk.Common.Extensions
 
             //NOTE: This mirrors a SQL function
             //Handle the foreign characters
-            input = Regex.Replace(input, "[‡‚‰Â„·Ê]", "a", RegexOptions.Compiled);
-            input = Regex.Replace(input, "[¬ƒ¿≈√¡∆]", "A", RegexOptions.Compiled);
+            input = Regex.Replace(input, "[√†√¢√§√•√£√°√¶]", "a", RegexOptions.Compiled);
+            input = Regex.Replace(input, "[√Ç√Ñ√Ä√Ö√É√Å√Ü]", "A", RegexOptions.Compiled);
 
-            input = Regex.Replace(input, "[ÈËÍÎ]", "e", RegexOptions.Compiled);
-            input = Regex.Replace(input, "[… À»]", "E", RegexOptions.Compiled);
+            input = Regex.Replace(input, "[√©√®√™√´]", "e", RegexOptions.Compiled);
+            input = Regex.Replace(input, "[√â√ä√ã√à]", "E", RegexOptions.Compiled);
 
-            input = Regex.Replace(input, "[ÔÓÏÌ]", "i", RegexOptions.Compiled);
-            input = Regex.Replace(input, "[œŒÃÕ]", "I", RegexOptions.Compiled);
+            input = Regex.Replace(input, "[√Ø√Æ√¨√≠]", "i", RegexOptions.Compiled);
+            input = Regex.Replace(input, "[√è√é√å√ç]", "I", RegexOptions.Compiled);
 
-            input = Regex.Replace(input, "[ˆÙÛÚıú]", "o", RegexOptions.Compiled);
-            input = Regex.Replace(input, "[”‘÷“’å]", "O", RegexOptions.Compiled);
+            input = Regex.Replace(input, "[√∂√¥√≥√≤√µ≈ì]", "o", RegexOptions.Compiled);
+            input = Regex.Replace(input, "[√ì√î√ñ√í√ï≈í]", "O", RegexOptions.Compiled);
 
-            input = Regex.Replace(input, "[˘˚¸˙]", "o", RegexOptions.Compiled);
-            input = Regex.Replace(input, "[‹€Ÿ⁄]", "U", RegexOptions.Compiled);
+            input = Regex.Replace(input, "[√π√ª√º√∫]", "o", RegexOptions.Compiled);
+            input = Regex.Replace(input, "[√ú√õ√ô√ö]", "U", RegexOptions.Compiled);
 
-            input = Regex.Replace(input, "[Á]", "c", RegexOptions.Compiled);
-            input = Regex.Replace(input, "[«]", "C", RegexOptions.Compiled);
+            input = Regex.Replace(input, "[√ß]", "c", RegexOptions.Compiled);
+            input = Regex.Replace(input, "[√á]", "C", RegexOptions.Compiled);
 
-            input = Regex.Replace(input, "[Ò]", "n", RegexOptions.Compiled);
-            input = Regex.Replace(input, "[—]", "N", RegexOptions.Compiled);
+            input = Regex.Replace(input, "[√±]", "n", RegexOptions.Compiled);
+            input = Regex.Replace(input, "[√ë]", "N", RegexOptions.Compiled);
 
-            input = Regex.Replace(input, "[ˇ]", "y", RegexOptions.Compiled);
-            input = Regex.Replace(input, "[ü]", "Y", RegexOptions.Compiled);
+            input = Regex.Replace(input, "[√ø]", "y", RegexOptions.Compiled);
+            input = Regex.Replace(input, "[≈∏]", "Y", RegexOptions.Compiled);
 
             return input;
 
