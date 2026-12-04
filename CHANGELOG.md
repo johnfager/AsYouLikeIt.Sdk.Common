@@ -14,6 +14,9 @@ Every pull request adds one line under `Unreleased`, in the section that fits: A
 - `build-and-test` CI job that summarizes the Linux and Windows builds as one required check.
 - Pull request template, `CLAUDE.md` review guidelines and this changelog.
 
+### Changed
+- **Breaking:** `IDatePeriodProvider.GetTermRanges` now names its trim flags in the same order as `DatePeriodProviderBase` (`trimIncompleteStartingTerms`, then `trimIncompleteEndingTerms`). Positional callers see no change, because the implementation already used this order. Callers that pass these flags by name through the interface now get the flag they name; before, the two were swapped. Code that implements the interface directly should rename its parameters to match.
+
 ### Fixed
 - `StringExtensions.Decrypt` called the encryptor delegate instead of the decryptor.
 - `Format.CreateCsv` now escapes embedded quotes, decides quoting per value, quotes values with line breaks, and writes null values as empty.
@@ -21,7 +24,6 @@ Every pull request adds one line under `Unreleased`, in the section that fits: A
 - `RemoveAccents` mapped lower-case ù, û, ü and ú to `o`; they now map to `u`.
 - `IntegerExtensions.PadToLength` padded to the wrong width (`5.PadToLength(3)` returned `05`).
 - `RandomGenerator` never produced the last two allowed characters, `RandomString` could emit `[`, and `RandomPassword` never reached its maximum length. It now uses a cryptographically secure generator.
-- `IDatePeriodProvider.GetTermRanges` listed its two trim flags in the opposite order to the implementation.
 - `DistanceCalculator` returned statute miles when nautical miles were requested, and could return NaN for identical points.
 - `MathEvaluator`: `%` now has the same precedence as `*` and `/`, `^` is right-associative, and `2--3` and scientific notation such as `1e-3` now evaluate.
 - `RegExPatterns.InvalidXmlCharacters` also matched commas, so `StripInvalidXmlCharacters` removed them.
