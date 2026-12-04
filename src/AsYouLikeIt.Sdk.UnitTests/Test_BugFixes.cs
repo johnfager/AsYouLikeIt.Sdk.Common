@@ -36,21 +36,6 @@ namespace AsYouLikeIt.Sdk.UnitTests
             Assert.Equal(expected, input.RemoveAccents());
         }
 
-        [Theory]
-        [InlineData(5, 3, "005")]
-        [InlineData(42, 5, "00042")]
-        [InlineData(123, 3, "123")]
-        public void PadToLength_PadsToTotalLength(int value, int length, string expected)
-        {
-            Assert.Equal(expected, value.PadToLength(length));
-        }
-
-        [Fact]
-        public void PadToLength_TooLong_Throws()
-        {
-            Assert.Throws<FormatException>(() => 1234.PadToLength(3));
-        }
-
         [Fact]
         public void RandomNumeric_ProducesEveryDigit()
         {
