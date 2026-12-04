@@ -71,6 +71,12 @@ namespace AsYouLikeIt.Sdk.UnitTests
         }
 
         [Fact]
+        public void RandomNumber_MinEqualsMax_ReturnsMin()
+        {
+            Assert.Equal(5, new RandomGenerator().RandomNumber(5, 5));
+        }
+
+        [Fact]
         public void RandomPassword_CanReachMaxLength()
         {
             var generator = new RandomGenerator();

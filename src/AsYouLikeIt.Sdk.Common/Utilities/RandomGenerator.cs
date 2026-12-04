@@ -25,11 +25,17 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
         }
 
         /// <summary>
-        /// Returns a random integer that is greater than or equal to <paramref name="min"/> and less than <paramref name="max"/>.
+        /// Returns a random integer that is greater than or equal to <paramref name="min"/> and less than <paramref name="max"/>,
+        /// or <paramref name="min"/> when the two are equal.
         /// Uses a cryptographically secure random number generator.
         /// </summary>
         public int RandomNumber(int min, int max)
         {
+            if (min == max)
+            {
+                // System.Random.Next(n, n) returned n; keep that behaviour
+                return min;
+            }
             return RandomNumberGenerator.GetInt32(min, max);
         }
 
