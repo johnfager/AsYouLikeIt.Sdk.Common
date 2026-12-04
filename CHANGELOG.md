@@ -11,6 +11,7 @@ Every pull request adds one line under `Unreleased`, in the section that fits: A
 - `.editorconfig` and `.gitattributes` so every source file is UTF-8.
 - CI workflow that builds, tests and packs on Linux and Windows for every pull request.
 - Automated Claude code review on pull requests.
+- `build-and-test` CI job that summarizes the Linux and Windows builds as one required check.
 - Pull request template, `CLAUDE.md` review guidelines and this changelog.
 
 ### Fixed

@@ -57,3 +57,17 @@ jobs:
         with:
           name: packages
           path: artifacts/*.nupkg
+
+  # Single required check for the master ruleset: passes only when every
+  # build-test matrix leg passes, so the ruleset doesn't need per-OS names.
+  build-and-test:
+    if: always()
+    needs: build-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check matrix result
+        run: |
+          if [ "${{ needs.build-test.result }}" != "success" ]; then
+            echo "build-test result: ${{ needs.build-test.result }}"
+            exit 1
+          fi
