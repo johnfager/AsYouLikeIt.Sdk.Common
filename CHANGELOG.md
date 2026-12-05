@@ -7,6 +7,8 @@ Every pull request adds one line under `Unreleased`, in the section that fits: A
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-04
+
 ### Added
 - `.editorconfig` and `.gitattributes` so every source file is UTF-8.
 - CI workflow that builds, tests and packs on Linux and Windows for every pull request.
