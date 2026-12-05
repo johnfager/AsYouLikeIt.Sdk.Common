@@ -33,4 +33,4 @@ Pushing a version tag on `master` publishes the package to nuget.org. Stable tag
 - Major (`6.0.0`): anything marked **Breaking** in the changelog.
 - Prerelease (`5.1.0-beta.1`): try a build from nuget.org before committing to it.
 
-After 5.0.0 is published, set `PackageValidationBaselineVersion` to `5.0.0` in the csproj so the build fails if a later minor or patch release breaks the public API.
+`PackageValidationBaselineVersion` in the csproj is the last published stable version (now `5.0.0`). The build fails if a change breaks that version's public API. For a planned major release, mark the break **Breaking** in the changelog and update the baseline to the new version after it ships. Until then, list the intended breaks in a `CompatibilitySuppressions.xml` file (`dotnet pack -p:ApiCompatGenerateSuppressionFile=true` creates it).

@@ -7,6 +7,9 @@ Every pull request adds one line under `Unreleased`, in the section that fits: A
 
 ## [Unreleased]
 
+### Changed
+- Package validation now compares each build with the published 5.0.0 API.
+
 ## [5.0.0] - 2026-12-04
 
 ### Added
