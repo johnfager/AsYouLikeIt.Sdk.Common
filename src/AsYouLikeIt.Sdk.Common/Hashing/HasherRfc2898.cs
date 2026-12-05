@@ -15,8 +15,9 @@ namespace AsYouLikeIt.Sdk.Common.Hashing
         /// <summary>
         /// Returns an RFC 2898 hash value for the specified password.
         /// </summary>
-        /// <param name="input"></param>
-        /// <returns></returns>
+        /// <param name="input">The value to hash.</param>
+        /// <param name="interations">PBKDF2 iteration count. Verification must use the same count.</param>
+        /// <returns>A base64 string holding a version byte, the salt and the derived key.</returns>
         public static string HashValue(string input, int interations = 10000)
         {
             byte[] salt;
@@ -25,7 +26,7 @@ namespace AsYouLikeIt.Sdk.Common.Hashing
             {
                 throw new ArgumentNullException("input");
             }
-            using (var bytes = new Rfc2898DeriveBytes(input, SaltSize, interations))
+            using (var bytes = new Rfc2898DeriveBytes(input, SaltSize, interations, HashAlgorithmName.SHA1))
             {
                 salt = bytes.Salt;
                 buffer2 = bytes.GetBytes(PBKDF2SubkeyLength);
@@ -64,7 +65,7 @@ namespace AsYouLikeIt.Sdk.Common.Hashing
             Buffer.BlockCopy(hashedPasswordBytes, 1 + SaltSize, storedSubkey, 0, PBKDF2SubkeyLength);
 
             byte[] generatedSubkey;
-            using (var deriveBytes = new Rfc2898DeriveBytes(input, salt, interations))
+            using (var deriveBytes = new Rfc2898DeriveBytes(input, salt, interations, HashAlgorithmName.SHA1))
             {
                 generatedSubkey = deriveBytes.GetBytes(PBKDF2SubkeyLength);
             }

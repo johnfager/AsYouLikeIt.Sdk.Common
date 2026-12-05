@@ -35,7 +35,7 @@ jobs:
         run: dotnet restore
 
       - name: Build
-        run: dotnet build --configuration Release --no-restore -p:ContinuousIntegrationBuild=true
+        run: dotnet build --configuration Release --no-restore -p:ContinuousIntegrationBuild=true -p:TreatWarningsAsErrors=true
 
       - name: Test
         run: dotnet test --configuration Release --no-build --logger trx --results-directory TestResults

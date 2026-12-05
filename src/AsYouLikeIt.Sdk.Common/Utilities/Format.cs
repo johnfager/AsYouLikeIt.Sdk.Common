@@ -11,7 +11,7 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
 
     public static class Format
     {
-        // <summary>
+        /// <summary>
         /// Patches all items starting with '~/' style paths. Resolves the Kentico WYSIWG editor's output of images and other links.
         /// </summary>
         /// <param name="applicationPath">The path to resolve in place of the tilde (if any). Examples: '/', '', '/MyApp', 'MyApp', '/MyApp' would all be create a correct URL.</param>

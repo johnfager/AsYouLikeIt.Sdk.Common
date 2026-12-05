@@ -77,10 +77,8 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
         }
 
         /// <summary>
-        /// Omits confusing characters like o, O and 0, or l and 1.
+        /// Returns a 6 to 12 character password. Omits confusing characters like o, O and 0, or l and 1.
         /// </summary>
-        /// <param name="size"></param>
-        /// <returns></returns>
         public string RandomPassword()
         {
             return this.RandomPassword(6, 12);

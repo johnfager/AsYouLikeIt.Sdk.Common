@@ -15,12 +15,16 @@ Every pull request adds one line under `Unreleased`, in the section that fits: A
 - Pull request template, `CLAUDE.md` review guidelines and this changelog.
 - `DecimalExtensions.RoundTo2(MidpointRounding)` and `RoundTo(decimals, MidpointRounding)` overloads. `RoundTo2()` keeps banker's rounding and now documents it.
 - `Parser.TryParseValue` and `Parser.ToObject` overloads that take an `IFormatProvider` for culture-specific input.
+- A `net8.0` target alongside `netstandard2.1`. On .NET 8 the package no longer depends on `System.Text.Json`.
+- XML documentation ships in the package, plus package tags, project URL, an Apache-2.0 license expression and a README with examples.
+- Package validation, and a tag-driven release workflow that publishes to nuget.org with trusted publishing. See `RELEASING.md`.
 
 ### Changed
 - **Breaking:** `Parser` parses numbers and dates with `CultureInfo.InvariantCulture` unless a culture is passed. Before, it used the current culture, so `"1.5"` parsed as 15 on a German machine.
 - **Breaking:** `MathEvaluator` parses numbers with `CultureInfo.InvariantCulture`. Before, `"3.5+1"` evaluated to 36 on a German machine.
 - **Breaking:** Week, month, quarter and year periods now end on the last tick of their last day (for example 2024-01-31 23:59:59.9999999), matching `DayProvider` and one tick before the next period starts. Before, they ended at midnight at the start of the last day, so times later that day fell outside the period.
 - **Breaking:** `BasicHasher` and `ChecksumHash` hash `[Serializable]` objects as UTF-8 JSON instead of `BinaryFormatter` output, and `ChecksumHash` hashes `byte[]` input directly. Hashes of strings are unchanged; hashes of other objects differ from 4.x.
+- `ChecksumHash` and `BasicHasher` create algorithms with `MD5.Create()`, `SHA1.Create()` and `SHA256.Create()` instead of the obsolete provider classes, and `HasherRfc2898` names SHA-1 explicitly. Hash values are unchanged, and existing `HasherRfc2898` hashes still verify.
 - `DateTimeExtensions.DateToEndOfDay` no longer round-trips through a culture-formatted string, and keeps the `DateTimeKind`.
 - **Breaking:** `IDatePeriodProvider.GetTermRanges` now names its trim flags in the same order as `DatePeriodProviderBase` (`trimIncompleteStartingTerms`, then `trimIncompleteEndingTerms`). Positional callers see no change, because the implementation already used this order. Callers that pass these flags by name through the interface now get the flag they name; before, the two were swapped. Code that implements the interface directly should rename its parameters to match.
 

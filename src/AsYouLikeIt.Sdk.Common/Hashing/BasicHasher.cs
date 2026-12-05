@@ -203,7 +203,7 @@
 
         private static byte[] GetSha256HashBytes(byte[] input)
         {
-            using (SHA256Managed sha256 = new SHA256Managed())
+            using (SHA256 sha256 = SHA256.Create())
             {
                 return sha256.ComputeHash(input);
             }

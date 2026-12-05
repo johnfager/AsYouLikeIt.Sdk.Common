@@ -1,57 +1,49 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFramework>netstandard2.1</TargetFramework>
+		<TargetFrameworks>netstandard2.1;net8.0</TargetFrameworks>
+		<LangVersion>latest</LangVersion>
 	</PropertyGroup>
 
 	<PropertyGroup>
+		<PackageId>AsYouLikeIt.Sdk.Common</PackageId>
 		<Title>As You Like It - Sdk Common</Title>
-		<Copyright>Copyright © $([System.DateTime]::Now.Year)</Copyright>
-		<Trademark></Trademark>
+		<Authors>John Fager</Authors>
+		<Copyright>Copyright © John Fager</Copyright>
 		<Product>$(Title)</Product>
-		<Version>4.0.10.1-beta</Version>		
-		<Description>
-			Basic coding patterns to assist with everyday common needs.
-			- Extension methods for strings, datetimes, byte arrays, guids, steams.
-			- Common Result object for feedback and information from functions to the other code layers.
-			- Friendly exceptions with attached Results.
-			- Common error detail information.
-			- ApiResponse common object with a strongly typed Data property.
-			- Type parser for objects and unknown types.
-			- [BREAKING CHANGE] Updated file name string extension and blob name safe functions to be more accomodating.
-			- Add IDateRange and DateRange classes to assist with date range validation and parsing.
-			- Patch Serializer settings to avoid exception when changing a property after initial use.
-			- Add DateHelper and tests to work with date based data points.
-			- Enhance debugging attributes on models.
-			- BREAKING CHANGES: Remove and debug DateHelper and enhancing DateRange classes, add tests and make DRY.				
-		</Description>
-		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-		<PackageProjectUrl></PackageProjectUrl>
+		<!-- Local and CI builds use this; the release workflow sets Version from the git tag (v5.0.0 -> 5.0.0). -->
+		<Version>5.0.0-dev</Version>
+		<Description>Everyday .NET helpers: CSV creation and parsing, rounding and math expression evaluation, string, date and number extensions, date period ranges (day, week, month, quarter, year), hashing, and common Result, ApiResponse and friendly exception types.</Description>
+		<PackageTags>csv;rounding;math;extensions;string;date-range;helpers;utilities</PackageTags>
+		<PackageProjectUrl>https://github.com/johnfager/AsYouLikeIt.Sdk.Common</PackageProjectUrl>
+		<PackageReleaseNotes>See https://github.com/johnfager/AsYouLikeIt.Sdk.Common/blob/master/CHANGELOG.md</PackageReleaseNotes>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
-		<PackageLicenseFile>LICENSE</PackageLicenseFile>
+		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
 		<RepositoryUrl>https://github.com/johnfager/AsYouLikeIt.Sdk.Common</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
-		<Authors>John Fager</Authors>
-		<!-- source link-->
+		<PublishRepositoryUrl>true</PublishRepositoryUrl>
+
+		<!-- Ship XML docs in the package. Missing docs (CS1591) stay a hidden warning until the public API is documented. -->
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<NoWarn>$(NoWarn);CS1591</NoWarn>
+
+		<!-- Source link: embedded PDB with sources so consumers can step into the code. -->
 		<DebugSymbols>true</DebugSymbols>
-		<DebugType>Embedded</DebugType>
-		<EmbedAllSources>True</EmbedAllSources>
-		<IncludeSymbols>False</IncludeSymbols>
+		<DebugType>embedded</DebugType>
+		<EmbedAllSources>true</EmbedAllSources>
+		<Deterministic>true</Deterministic>
+
+		<!-- Fail the build when a release breaks the API of the last published version without a major bump.
+		     PackageValidationBaselineVersion is set once 5.0.0 is on nuget.org. -->
+		<EnablePackageValidation>true</EnablePackageValidation>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<None Include="..\..\LICENSE">
-			<Pack>True</Pack>
-			<PackagePath>\</PackagePath>
-		</None>
-		<None Include="..\..\README.md">
-			<Pack>True</Pack>
-			<PackagePath>\</PackagePath>
-		</None>
+		<None Include="..\..\README.md" Pack="true" PackagePath="\" />
 	</ItemGroup>
 
-	<ItemGroup>
-	  <PackageReference Include="System.Text.Json" Version="9.0.0" />
+	<ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.1'">
+		<PackageReference Include="System.Text.Json" Version="9.0.0" />
 	</ItemGroup>
 
 </Project>
