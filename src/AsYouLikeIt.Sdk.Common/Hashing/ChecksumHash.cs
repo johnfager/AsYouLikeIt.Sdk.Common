@@ -12,17 +12,17 @@ namespace AsYouLikeIt.Sdk.Common.Hashing
 
         public static string GetMD5Hash(object instance)
         {
-            return instance.GetHash<MD5CryptoServiceProvider>();
+            return GetHash(instance, MD5.Create);
         }
 
         public static string GetSHA1Hash(object instance)
         {
-            return instance.GetHash<SHA1CryptoServiceProvider>();
+            return GetHash(instance, SHA1.Create);
         }
 
         public static string GetSHA256Hash(object instance)
         {
-            return instance.GetHash<SHA256CryptoServiceProvider>();
+            return GetHash(instance, SHA256.Create);
         }
 
         public static string GetKeyedMD5Hash(object instance, byte[] key)
@@ -42,9 +42,9 @@ namespace AsYouLikeIt.Sdk.Common.Hashing
 
         #region helpers
 
-        private static string GetHash<T>(this object instance) where T : HashAlgorithm, new()
+        private static string GetHash(object instance, Func<HashAlgorithm> create)
         {
-            using (var cryptoServiceProvider = new T())
+            using (var cryptoServiceProvider = create())
             {
                 return ComputeHash(instance, cryptoServiceProvider);
             }
@@ -58,7 +58,7 @@ namespace AsYouLikeIt.Sdk.Common.Hashing
             }
         }
 
-        private static string ComputeHash<T>(object instance, T cryptoServiceProvider) where T : HashAlgorithm, new()
+        private static string ComputeHash(object instance, HashAlgorithm cryptoServiceProvider)
         {
             if (instance == null)
             {

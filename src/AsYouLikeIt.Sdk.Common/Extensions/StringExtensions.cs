@@ -806,9 +806,7 @@ namespace AsYouLikeIt.Sdk.Common.Extensions
         /// <summary>
         /// Strips the file extension from a string
         /// </summary>
-        /// <param name="name"></param>
-        /// <returns></returns>
-        /// <remarks></remarks>
+        /// <param name="input">The file name or path.</param>
         public static string StripFileExtension(this string input)
         {
 
@@ -833,11 +831,10 @@ namespace AsYouLikeIt.Sdk.Common.Extensions
         }
 
         /// <summary>
-        /// Strips the file extension from a string
+        /// Strips any of the given extensions from the end of a string
         /// </summary>
-        /// <param name="name"></param>
-        /// <returns></returns>
-        /// <remarks></remarks>
+        /// <param name="input">The file name or path.</param>
+        /// <param name="extensionsToStrip">Regular expression fragments for the extensions to strip, such as <c>\.txt</c>.</param>
         public static string StripFileExtension(this string input, string[] extensionsToStrip)
         {
 
@@ -892,6 +889,7 @@ namespace AsYouLikeIt.Sdk.Common.Extensions
         /// <summary>
         /// Uses a regular expression to look for a word boundary around the match pattern
         /// </summary>
+        /// <param name="searchInput">The text to search.</param>
         /// <param name="matchPattern"></param>
         /// <param name="ignoreCase"></param>
         /// <returns></returns>

@@ -99,7 +99,7 @@ namespace AsYouLikeIt.Sdk.Common.Utilities.DateHelpers
         /// </summary>
         /// <param name="startDate"></param>
         /// <param name="endDate"></param>
-        /// <param name="trimIncompleteStartingTerms">If true, the term given will be after the <paramref name="startDate"/.></param>
+        /// <param name="trimIncompleteStartingTerms">If true, the term given will be after the <paramref name="startDate"/>.</param>
         /// <param name="trimIncompleteEndingTerms">If true, the terms will end on the last completed term before the <paramref name="endDate"/>.</param>
         /// <returns></returns>
         /// <exception cref="ArgumentException"></exception>
