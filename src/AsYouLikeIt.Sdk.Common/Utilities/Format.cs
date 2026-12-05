@@ -360,29 +360,32 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
                 separator = ",";
             }
 
-            var encapsulate = alwaysEncapsulate;
+            if (string.IsNullOrEmpty(encapsulator))
+            {
+                encapsulator = "\"";
+            }
             var sb = new StringBuilder();
             string valueSep = string.Empty;
             foreach (var strValue in values)
             {
-                // if contained, must encapsulate
-                string writeValue = strValue;
+                var writeValue = strValue ?? string.Empty;
                 sb.Append(valueSep);
-                if (writeValue.Contains(separator) || writeValue.Contains(encapsulator))
-                {
-                    encapsulate = true;
-                }
+                // decide per value: quote when asked to, or when the value holds a separator, an encapsulator or a line break
+                var encapsulate = alwaysEncapsulate
+                    || writeValue.Contains(separator)
+                    || writeValue.Contains(encapsulator)
+                    || writeValue.Contains("\r")
+                    || writeValue.Contains("\n");
                 if (encapsulate)
                 {
                     sb.Append(encapsulator);
-                    //Escape the encapsulators
-                    writeValue = strValue.Replace(encapsulator, encapsulator + encapsulator);
-                    sb.Append(strValue);
+                    // escape the encapsulators by doubling them
+                    sb.Append(writeValue.Replace(encapsulator, encapsulator + encapsulator));
                     sb.Append(encapsulator);
                 }
                 else
                 {
-                    sb.Append(strValue);
+                    sb.Append(writeValue);
                 }
                 valueSep = separator;
             }
@@ -428,14 +431,7 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
                 // do this only after checking for if it equals the separator
                 field = field.Replace("\"\"", "\"");
 
-                if (trim && !string.IsNullOrEmpty(field))
-                {
-                    stc.Add(field.Trim());
-                }
-                else
-                {
-                    stc.Add(string.Empty);
-                }
+                stc.Add(trim ? field.Trim() : field);
                 iCol += 1;
             }
 

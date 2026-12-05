@@ -14,7 +14,24 @@ Every pull request adds one line under `Unreleased`, in the section that fits: A
 - `build-and-test` CI job that summarizes the Linux and Windows builds as one required check.
 - Pull request template, `CLAUDE.md` review guidelines and this changelog.
 
+### Changed
+- **Breaking:** `IDatePeriodProvider.GetTermRanges` now names its trim flags in the same order as `DatePeriodProviderBase` (`trimIncompleteStartingTerms`, then `trimIncompleteEndingTerms`). Positional callers see no change, because the implementation already used this order. Callers that pass these flags by name through the interface now get the flag they name; before, the two were swapped. Code that implements the interface directly should rename its parameters to match.
+
 ### Fixed
+- `StringExtensions.Decrypt` called the encryptor delegate instead of the decryptor.
+- `Format.CreateCsv` now escapes embedded quotes, decides quoting per value, quotes values with line breaks, and writes null values as empty.
+- `Format.ParseSeparatedValuesRow` with `trim: false` returned every field empty.
+- `RemoveAccents` mapped lower-case ù, û, ü and ú to `o`; they now map to `u`.
+- `IntegerExtensions.PadToLength` padded to the wrong width (`5.PadToLength(3)` returned `05`).
+- `RandomGenerator` never produced the last two allowed characters, `RandomString` could emit `[`, and `RandomPassword` never reached its maximum length. It now uses a cryptographically secure generator.
+- `DistanceCalculator` returned statute miles when nautical miles were requested. It now uses the haversine formula, which stays accurate for short distances and returns 0 for identical points on every platform.
+- `MathEvaluator`: `%` now has the same precedence as `*` and `/`, `^` is right-associative, and `2--3` and scientific notation such as `1e-3` now evaluate.
+- `RegExPatterns.InvalidXmlCharacters` also matched commas, so `StripInvalidXmlCharacters` removed them.
+- `LeftWithoutBreakingWords` treated the letters `n` and `t` as whitespace.
+- `IsValidKeyStrictLowerCaseOnly` allowed one character more than `maxLength`.
+- `Serializer.SerializeToJson(obj, indented, options)` ignored `indented`.
+- `FileSplitter.SplitTextFile` returned the same base name for every part instead of each output file path.
+- `Dialog.GetStandardMessageFromStatusCode` returned "Not implemented" for 405; it now returns "Method not allowed", and 501 returns "Not implemented".
 - `StringExtensions.cs` was saved as Windows-1252, so `RemoveAccents` and `MakeFileNameSafe` did not replace accented characters when built on Linux. The file is now UTF-8.
 
 ## 4.0.0.1-beta to 4.0.10.1-beta

@@ -58,16 +58,20 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
         /// <returns></returns>
         public static double GetDistance(double lat1, double lon1, double lat2, double lon2, DistanceUnitOption distanceUnit)
         {
-            double theta = lon1 - lon2;
-            double dist = Math.Sin(deg2rad(lat1)) * Math.Sin(deg2rad(lat2)) + Math.Cos(deg2rad(lat1)) * Math.Cos(deg2rad(lat2)) * Math.Cos(deg2rad(theta));
-            dist = Math.Acos(dist);
+            // Haversine formula: numerically stable for short distances, where the
+            // spherical law of cosines loses precision (and can return NaN for identical points).
+            double dLat = deg2rad(lat2 - lat1);
+            double dLon = deg2rad(lon2 - lon1);
+            double a = Math.Sin(dLat / 2) * Math.Sin(dLat / 2)
+                + Math.Cos(deg2rad(lat1)) * Math.Cos(deg2rad(lat2)) * Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
+            double dist = 2 * Math.Asin(Math.Sqrt(Math.Min(1.0, a)));
             dist = rad2deg(dist);
             dist = dist * 60 * 1.1515;
             if (distanceUnit == DistanceUnitOption.Kilometers)
             {
                 dist = dist * 1.609344;
             }
-            else if (distanceUnit == DistanceUnitOption.Kilometers)
+            else if (distanceUnit == DistanceUnitOption.NauticalMiles)
             {
                 dist = dist * 0.8684;
             }

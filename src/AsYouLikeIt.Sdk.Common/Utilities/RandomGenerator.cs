@@ -2,68 +2,41 @@
 namespace AsYouLikeIt.Sdk.Common.Utilities
 {
     using System;
+    using System.Security.Cryptography;
     using System.Text;
 
     public class RandomGenerator
     {
 
-        private static object _lock;
-        private static Random _random = new Random();
-
-        private Random Random
-        {
-            get
-            {
-                if (_random == null)
-                {
-                    lock (_lock)
-                    {
-                        _random = new Random();
-                    }
-                }
-                return _random;
-            }
-        }
-
         #region .ctors
 
         public RandomGenerator()
         {
-            if (_lock == null)
-            {
-                _lock = new object();
-            }
         }
 
         #endregion
 
+        /// <summary>
+        /// Returns a string of random upper-case letters A to Z.
+        /// </summary>
         public string RandomString(int size)
         {
-
-
-            StringBuilder builder = new StringBuilder();
-            char ch = '\0';
-            int i = 0;
-
-            lock (_lock)
-            {
-                for (i = 0; i <= size - 1; i++)
-                {
-                    ch = Convert.ToChar(Convert.ToInt32((26 * this.Random.NextDouble() + 65)));
-                    builder.Append(ch);
-                }
-                this.Random.NextDouble();
-            }
-            return builder.ToString();
+            return GenerateRandomFromAllowedValues("ABCDEFGHIJKLMNOPQRSTUVWXYZ", size);
         }
 
-
+        /// <summary>
+        /// Returns a random integer that is greater than or equal to <paramref name="min"/> and less than <paramref name="max"/>,
+        /// or <paramref name="min"/> when the two are equal.
+        /// Uses a cryptographically secure random number generator.
+        /// </summary>
         public int RandomNumber(int min, int max)
         {
-            lock (_lock)
+            if (min == max)
             {
-                return this.Random.Next(min, max);
+                // System.Random.Next(n, n) returned n; keep that behaviour
+                return min;
             }
+            return RandomNumberGenerator.GetInt32(min, max);
         }
 
         public string RandomLetters(int size)
@@ -140,7 +113,7 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
             }
             else
             {
-                size = this.RandomNumber(minLength, maxLength);
+                size = this.RandomNumber(minLength, maxLength + 1); // upper bound is exclusive
             }
             const string chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789abcdefghkmnpqrstuvw!@#$%&*-+";
             return GenerateRandomFromAllowedValues(chars, size);
@@ -166,7 +139,7 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
 
             for (i = 0; i <= size - 1; i++)
             {
-                var pos = this.RandomNumber(0, alllowLen - 2);
+                var pos = this.RandomNumber(0, alllowLen);
                 builder.Append(allowedValues.Substring(pos, 1));
             }
 

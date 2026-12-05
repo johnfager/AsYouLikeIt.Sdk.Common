@@ -82,7 +82,7 @@ namespace AsYouLikeIt.Sdk.Common
                 case 404:
                     return "Not found";
                 case 405:
-                    return "Not implemented";
+                    return "Method not allowed";
                 case 410:
                     return "Gone";
                 case 429:
@@ -91,6 +91,8 @@ namespace AsYouLikeIt.Sdk.Common
                     return "Unavailable for legal reasons";
                 case 500:
                     return "Server error";
+                case 501:
+                    return "Not implemented";
                 default:
                     return "An unknown error has occurred.";
             }
