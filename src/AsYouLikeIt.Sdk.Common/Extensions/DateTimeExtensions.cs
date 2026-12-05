@@ -27,9 +27,8 @@ namespace AsYouLikeIt.Sdk.Common.Extensions
 
         public static DateTime DateToEndOfDay(this DateTime helper)
         {
-            helper = Convert.ToDateTime(helper.ToShortDateString());
-            helper = helper.AddDays(1).AddSeconds(-1);
-            return helper;
+            // culture-independent; keeps the DateTimeKind
+            return helper.Date.AddDays(1).AddSeconds(-1);
 
         }
 

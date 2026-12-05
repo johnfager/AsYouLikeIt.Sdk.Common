@@ -13,9 +13,21 @@ Every pull request adds one line under `Unreleased`, in the section that fits: A
 - Automated Claude code review on pull requests.
 - `build-and-test` CI job that summarizes the Linux and Windows builds as one required check.
 - Pull request template, `CLAUDE.md` review guidelines and this changelog.
+- `DecimalExtensions.RoundTo2(MidpointRounding)` and `RoundTo(decimals, MidpointRounding)` overloads. `RoundTo2()` keeps banker's rounding and now documents it.
+- `Parser.TryParseValue` and `Parser.ToObject` overloads that take an `IFormatProvider` for culture-specific input.
 
 ### Changed
+- **Breaking:** `Parser` parses numbers and dates with `CultureInfo.InvariantCulture` unless a culture is passed. Before, it used the current culture, so `"1.5"` parsed as 15 on a German machine.
+- **Breaking:** `MathEvaluator` parses numbers with `CultureInfo.InvariantCulture`. Before, `"3.5+1"` evaluated to 36 on a German machine.
+- **Breaking:** Week, month, quarter and year periods now end on the last tick of their last day (for example 2024-01-31 23:59:59.9999999), matching `DayProvider` and one tick before the next period starts. Before, they ended at midnight at the start of the last day, so times later that day fell outside the period.
+- **Breaking:** `BasicHasher` and `ChecksumHash` hash `[Serializable]` objects as UTF-8 JSON instead of `BinaryFormatter` output, and `ChecksumHash` hashes `byte[]` input directly. Hashes of strings are unchanged; hashes of other objects differ from 4.x.
+- `DateTimeExtensions.DateToEndOfDay` no longer round-trips through a culture-formatted string, and keeps the `DateTimeKind`.
 - **Breaking:** `IDatePeriodProvider.GetTermRanges` now names its trim flags in the same order as `DatePeriodProviderBase` (`trimIncompleteStartingTerms`, then `trimIncompleteEndingTerms`). Positional callers see no change, because the implementation already used this order. Callers that pass these flags by name through the interface now get the flag they name; before, the two were swapped. Code that implements the interface directly should rename its parameters to match.
+
+### Removed
+- **Breaking:** `Serializer.SerializeToByteArray` and `Serializer.DeserializeFromByteArray`, which used `BinaryFormatter`. It throws on .NET 8 and later and is unsafe for untrusted data ([Microsoft guidance](https://aka.ms/binaryformatter)). Use JSON serialization instead.
+- **Breaking:** `TolerantSerializationBinder`, `SerializationMapping`, `Globals.SerializationMappingFilePath` and `Globals.ResourcesRootDirectory`, which only supported `BinaryFormatter`.
+- **Breaking:** `Serializer.SerializeJsonToXml`, which was an unimplemented stub that returned an empty string.
 
 ### Fixed
 - `StringExtensions.Decrypt` called the encryptor delegate instead of the decryptor.

@@ -19,6 +19,6 @@ namespace AsYouLikeIt.Sdk.Common.Utilities.DateHelpers
 
         public override DateTime Increment(DateTime date, int units) => date.AddDays(units * 7);
 
-        protected override DateTime SetToEndTerm(DateTime date) => date.AddDays(6);
+        protected override DateTime SetToEndTerm(DateTime date) => date.Date.AddDays(6).AddTicks(TimeSpan.TicksPerDay - 1);
     }
 }

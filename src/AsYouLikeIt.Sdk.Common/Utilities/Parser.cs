@@ -9,12 +9,21 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
 
         public static bool TryParseValue<T>(string preParseRegex, object input, out T value)
         {
-            return ToObject<T>(preParseRegex, input, null, out value);
+            return ToObject<T>(preParseRegex, input, null, null, out value);
         }
 
         public static bool TryParseValue<T>(string preParseRegex, object input, NumberStyles? numberStyles, out T value)
         {
-            return ToObject<T>(preParseRegex, input, numberStyles, out value);
+            return ToObject<T>(preParseRegex, input, numberStyles, null, out value);
+        }
+
+        /// <summary>
+        /// Parses <paramref name="input"/> into <typeparamref name="T"/> using the given culture.
+        /// The other overloads use <see cref="CultureInfo.InvariantCulture"/>.
+        /// </summary>
+        public static bool TryParseValue<T>(string preParseRegex, object input, NumberStyles? numberStyles, IFormatProvider formatProvider, out T value)
+        {
+            return ToObject<T>(preParseRegex, input, numberStyles, formatProvider, out value);
         }
 
         public static bool ToObject(string preParseRegex, object input, Type type, out object output)
@@ -24,10 +33,19 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
 
         public static bool ToObject(string preParseRegex, object input, NumberStyles? numberStyles, Type type, out object output)
         {
+            return ToObject(preParseRegex, input, numberStyles, null, type, out output);
+        }
+
+        /// <summary>
+        /// Parses <paramref name="input"/> into <paramref name="type"/> using the given culture.
+        /// The other overloads use <see cref="CultureInfo.InvariantCulture"/>.
+        /// </summary>
+        public static bool ToObject(string preParseRegex, object input, NumberStyles? numberStyles, IFormatProvider formatProvider, Type type, out object output)
+        {
             object returnObj = null;
             try
             {
-                returnObj = ToObject(preParseRegex, input, numberStyles, type);
+                returnObj = ToObject(preParseRegex, input, numberStyles, formatProvider, type);
                 // regular cast 
                 output = returnObj;
                 return true;
@@ -48,12 +66,12 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
 
         #region helpers
 
-        private static bool ToObject<T>(string preParseRegex, object input, NumberStyles? numberStyles, out T output)
+        private static bool ToObject<T>(string preParseRegex, object input, NumberStyles? numberStyles, IFormatProvider formatProvider, out T output)
         {
             try
             {
                 var type = typeof(T);
-                var returnObj = ToObject(preParseRegex, input, numberStyles, type);
+                var returnObj = ToObject(preParseRegex, input, numberStyles, formatProvider, type);
                 if (returnObj == null && (!type.IsValueType || Nullable.GetUnderlyingType(type) == null))
                 {
                     // this is a non-nullable type
@@ -73,8 +91,9 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
             }
         }
 
-        private static object ToObject(string preParseRegex, object input, NumberStyles? numberStyles, Type objectType)
+        private static object ToObject(string preParseRegex, object input, NumberStyles? numberStyles, IFormatProvider formatProvider, Type objectType)
         {
+            var provider = formatProvider ?? CultureInfo.InvariantCulture;
             string asString = null;
             if (input != null)
             {
@@ -136,11 +155,11 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
                     bool isValid;
                     if (numberStyles == null)
                     {
-                        isValid = byte.TryParse(asString, out thisByte);
+                        isValid = byte.TryParse(asString, NumberStyles.Integer, provider, out thisByte);
                     }
                     else
                     {
-                        isValid = byte.TryParse(asString, numberStyles.Value, CultureInfo.InvariantCulture, out thisByte);
+                        isValid = byte.TryParse(asString, numberStyles.Value, provider, out thisByte);
                     }
                     if (!isValid)
                     {
@@ -162,11 +181,11 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
                     bool isValid;
                     if (numberStyles == null)
                     {
-                        isValid = int.TryParse(asString, out thisInt);
+                        isValid = int.TryParse(asString, NumberStyles.Integer, provider, out thisInt);
                     }
                     else
                     {
-                        isValid = int.TryParse(asString, numberStyles.Value, CultureInfo.InvariantCulture, out thisInt);
+                        isValid = int.TryParse(asString, numberStyles.Value, provider, out thisInt);
                     }
                     if (!isValid)
                     {
@@ -188,11 +207,11 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
                     bool isValid;
                     if (numberStyles == null)
                     {
-                        isValid = long.TryParse(asString, out thisLong);
+                        isValid = long.TryParse(asString, NumberStyles.Integer, provider, out thisLong);
                     }
                     else
                     {
-                        isValid = long.TryParse(asString, numberStyles.Value, CultureInfo.InvariantCulture, out thisLong);
+                        isValid = long.TryParse(asString, numberStyles.Value, provider, out thisLong);
                     }
                     if (!isValid)
                     {
@@ -214,11 +233,11 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
                     bool isValid;
                     if (numberStyles == null)
                     {
-                        isValid = decimal.TryParse(asString, out thisDecimal);
+                        isValid = decimal.TryParse(asString, NumberStyles.Number, provider, out thisDecimal);
                     }
                     else
                     {
-                        isValid = decimal.TryParse(asString, numberStyles.Value, CultureInfo.InvariantCulture, out thisDecimal);
+                        isValid = decimal.TryParse(asString, numberStyles.Value, provider, out thisDecimal);
                     }
                     if (!isValid)
                     {
@@ -259,7 +278,7 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
                         }
                         catch { } // let an exception go
                     }
-                    var isValid = DateTime.TryParse(asString, out thisDateTime);
+                    var isValid = DateTime.TryParse(asString, provider, DateTimeStyles.None, out thisDateTime);
                     if (!isValid)
                     {
                         throw new FormatException("Invalid DateTime");
@@ -277,7 +296,7 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
                 else
                 {
                     DateTimeOffset thisDateTime;
-                    var isValid = DateTimeOffset.TryParse(asString, out thisDateTime);
+                    var isValid = DateTimeOffset.TryParse(asString, provider, DateTimeStyles.None, out thisDateTime);
                     if (!isValid)
                     {
                         throw new FormatException("Invalid DateTimeOffset");
