@@ -4,6 +4,9 @@ namespace AsYouLikeIt.Sdk.UnitTests
 {
     public class Test_DateHelpers_WeekHelper
     {
+        // Periods end on the last tick of their last day, matching DayProvider.
+        private static DateTime EndOfDay(DateTime date) => date.AddDays(1).AddTicks(-1);
+
         private readonly WeekProvider _provider = new WeekProvider();
 
         [Fact]
@@ -19,7 +22,7 @@ namespace AsYouLikeIt.Sdk.UnitTests
         {
             var date = new DateTime(2024, 6, 5); // Wednesday
             var endOfWeek = _provider.GetEndOfCurrent(date);
-            Assert.Equal(new DateTime(2024, 6, 8), endOfWeek); // Saturday
+            Assert.Equal(EndOfDay(new DateTime(2024, 6, 8)), endOfWeek); // Saturday
         }
 
         [Fact]
@@ -35,7 +38,7 @@ namespace AsYouLikeIt.Sdk.UnitTests
         {
             var date = new DateTime(2024, 6, 5); // Wednesday
             var prevEnd = _provider.GetEndOfPrevious(date);
-            Assert.Equal(new DateTime(2024, 6, 1), prevEnd); // Previous Saturday
+            Assert.Equal(EndOfDay(new DateTime(2024, 6, 1)), prevEnd); // Previous Saturday
         }
 
         [Theory]
@@ -82,8 +85,8 @@ namespace AsYouLikeIt.Sdk.UnitTests
             {
                 var expected = new HashSet<DateTime>
                 {
-                    new DateTime(2024, 6, 8),
-                    new DateTime(2024, 6, 15)
+                    EndOfDay(new DateTime(2024, 6, 8)),
+                    EndOfDay(new DateTime(2024, 6, 15))
                 };
                 Assert.Equal(expected, ends);
             }
@@ -91,9 +94,9 @@ namespace AsYouLikeIt.Sdk.UnitTests
             {
                 var expected = new HashSet<DateTime>
                 {
-                    new DateTime(2024, 6, 8),
-                    new DateTime(2024, 6, 15),
-                    new DateTime(2024, 6, 22)
+                    EndOfDay(new DateTime(2024, 6, 8)),
+                    EndOfDay(new DateTime(2024, 6, 15)),
+                    EndOfDay(new DateTime(2024, 6, 22))
                 };
                 Assert.Equal(expected, ends);
             }
@@ -115,7 +118,7 @@ namespace AsYouLikeIt.Sdk.UnitTests
             {
                 Assert.Single(ranges); // One complete week
                 Assert.Equal(new DateTime(2024, 6, 9), ranges[0].StartDate);
-                Assert.Equal(new DateTime(2024, 6, 15), ranges[0].EndDate);
+                Assert.Equal(EndOfDay(new DateTime(2024, 6, 15)), ranges[0].EndDate);
             }
             else if (!trimIncompleteStartingTerms && trimIncompleteEndingTerms)
             {
@@ -123,7 +126,7 @@ namespace AsYouLikeIt.Sdk.UnitTests
                 // add an assertion that the first range starts on the first Sunday after the start date
                 Assert.Equal(new DateTime(2024, 6, 2), ranges[0].StartDate);
                 // add an assertion that the last range ends on the last Saturday after the end date
-                Assert.Equal(new DateTime(2024, 6, 15), ranges[^1].EndDate);
+                Assert.Equal(EndOfDay(new DateTime(2024, 6, 15)), ranges[^1].EndDate);
                 // The first week in the trimmed result should not include the week starting before the start date
                 Assert.DoesNotContain(ranges, r => r.EndDate == new DateTime(2024, 6, 20));
             }
@@ -131,19 +134,19 @@ namespace AsYouLikeIt.Sdk.UnitTests
             {
                 Assert.Equal(2, ranges.Count); // Two complete weeks starting from the first Sunday after the start date
                 Assert.Equal(new DateTime(2024, 6, 9), ranges[0].StartDate);
-                Assert.Equal(new DateTime(2024, 6, 15), ranges[0].EndDate);
+                Assert.Equal(EndOfDay(new DateTime(2024, 6, 15)), ranges[0].EndDate);
                 Assert.Equal(new DateTime(2024, 6, 16), ranges[1].StartDate);
-                Assert.Equal(new DateTime(2024, 6, 22), ranges[1].EndDate);
+                Assert.Equal(EndOfDay(new DateTime(2024, 6, 22)), ranges[1].EndDate);
             }
             else
             {
                 Assert.Equal(3, ranges.Count); // Two complete weeks + one partial week starting from the first Sunday before the start date
                 Assert.Equal(new DateTime(2024, 6, 2), ranges[0].StartDate);
-                Assert.Equal(new DateTime(2024, 6, 8), ranges[0].EndDate);
+                Assert.Equal(EndOfDay(new DateTime(2024, 6, 8)), ranges[0].EndDate);
                 Assert.Equal(new DateTime(2024, 6, 9), ranges[1].StartDate);
-                Assert.Equal(new DateTime(2024, 6, 15), ranges[1].EndDate);
+                Assert.Equal(EndOfDay(new DateTime(2024, 6, 15)), ranges[1].EndDate);
                 Assert.Equal(new DateTime(2024, 6, 16), ranges[2].StartDate);
-                Assert.Equal(new DateTime(2024, 6, 22), ranges[2].EndDate);
+                Assert.Equal(EndOfDay(new DateTime(2024, 6, 22)), ranges[2].EndDate);
             }
 
             Assert.All(ranges, r => Assert.True(r.StartDate <= r.EndDate));

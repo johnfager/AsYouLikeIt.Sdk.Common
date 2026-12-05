@@ -24,7 +24,7 @@ namespace AsYouLikeIt.Sdk.Common.Utilities.DateHelpers
         protected override DateTime SetToEndTerm(DateTime date)
         {
             var startOfQuarter = GetStartOfCurrent(date);
-            return Increment(startOfQuarter, 1).AddDays(-1); // Get the last day of the quarter
+            return Increment(startOfQuarter, 1).AddTicks(-1); // the last tick of the last day of the quarter
         }
     }
 }

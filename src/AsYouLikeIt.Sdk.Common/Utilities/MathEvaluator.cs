@@ -2,6 +2,7 @@
 namespace AsYouLikeIt.Sdk.Common.Utilities
 {
     using System;
+    using System.Globalization;
 
     public class MathEvaluator
     {
@@ -275,7 +276,7 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
             try
             {
                 // Try to convert the expression into a Double.
-                return double.Parse(expr);
+                return double.Parse(expr, NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.InvariantCulture);
             }
             catch (Exception)
             {
@@ -290,9 +291,9 @@ namespace AsYouLikeIt.Sdk.Common.Utilities
                             return EvaluateExpression(expressionOut);
                         }
                     }
-                    catch (FormatException ex)
+                    catch (FormatException)
                     {
-                        throw ex;
+                        throw;
                     }
                 }
 

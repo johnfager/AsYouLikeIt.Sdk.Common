@@ -4,6 +4,9 @@ namespace AsYouLikeIt.Sdk.UnitTests
 {
     public class Test_DateHelpers_MonthHelper
     {
+        // Periods end on the last tick of their last day, matching DayProvider.
+        private static DateTime EndOfDay(DateTime date) => date.AddDays(1).AddTicks(-1);
+
         private readonly MonthProvider _provider = new MonthProvider();
 
         [Fact]
@@ -19,7 +22,7 @@ namespace AsYouLikeIt.Sdk.UnitTests
         {
             var date = new DateTime(2024, 6, 15);
             var endOfMonth = _provider.GetEndOfCurrent(date);
-            Assert.Equal(new DateTime(2024, 6, 30), endOfMonth);
+            Assert.Equal(EndOfDay(new DateTime(2024, 6, 30)), endOfMonth);
         }
 
         [Fact]
@@ -35,7 +38,7 @@ namespace AsYouLikeIt.Sdk.UnitTests
         {
             var date = new DateTime(2024, 6, 15);
             var prevEnd = _provider.GetEndOfPrevious(date);
-            Assert.Equal(new DateTime(2024, 5, 31), prevEnd);
+            Assert.Equal(EndOfDay(new DateTime(2024, 5, 31)), prevEnd);
         }
 
         [Theory]
@@ -81,8 +84,8 @@ namespace AsYouLikeIt.Sdk.UnitTests
             {
                 var expected = new HashSet<DateTime>
                 {
-                    new DateTime(2024, 5, 31),
-                    new DateTime(2024, 6, 30)
+                    EndOfDay(new DateTime(2024, 5, 31)),
+                    EndOfDay(new DateTime(2024, 6, 30))
                 };
                 Assert.Equal(expected, ends);
             }
@@ -90,9 +93,9 @@ namespace AsYouLikeIt.Sdk.UnitTests
             {
                 var expected = new HashSet<DateTime>
                 {
-                    new DateTime(2024, 5, 31),
-                    new DateTime(2024, 6, 30),
-                    new DateTime(2024, 7, 31)
+                    EndOfDay(new DateTime(2024, 5, 31)),
+                    EndOfDay(new DateTime(2024, 6, 30)),
+                    EndOfDay(new DateTime(2024, 7, 31))
                 };
                 Assert.Equal(expected, ends);
             }
@@ -113,33 +116,33 @@ namespace AsYouLikeIt.Sdk.UnitTests
             {
                 Assert.Single(ranges);
                 Assert.Equal(new DateTime(2024, 6, 1), ranges[0].StartDate);
-                Assert.Equal(new DateTime(2024, 6, 30), ranges[0].EndDate);
+                Assert.Equal(EndOfDay(new DateTime(2024, 6, 30)), ranges[0].EndDate);
             }
             else if (!trimIncompleteStartingTerms && trimIncompleteEndingTerms)
             {
                 Assert.Equal(2, ranges.Count);
                 Assert.Equal(new DateTime(2024, 5, 1), ranges[0].StartDate);
-                Assert.Equal(new DateTime(2024, 5, 31), ranges[0].EndDate);
+                Assert.Equal(EndOfDay(new DateTime(2024, 5, 31)), ranges[0].EndDate);
                 Assert.Equal(new DateTime(2024, 6, 1), ranges[1].StartDate);
-                Assert.Equal(new DateTime(2024, 6, 30), ranges[1].EndDate);
+                Assert.Equal(EndOfDay(new DateTime(2024, 6, 30)), ranges[1].EndDate);
             }
             else if (trimIncompleteStartingTerms && !trimIncompleteEndingTerms)
             {
                 Assert.Equal(2, ranges.Count);
                 Assert.Equal(new DateTime(2024, 6, 1), ranges[0].StartDate);
-                Assert.Equal(new DateTime(2024, 6, 30), ranges[0].EndDate);
+                Assert.Equal(EndOfDay(new DateTime(2024, 6, 30)), ranges[0].EndDate);
                 Assert.Equal(new DateTime(2024, 7, 1), ranges[1].StartDate);
-                Assert.Equal(new DateTime(2024, 7, 31), ranges[1].EndDate);
+                Assert.Equal(EndOfDay(new DateTime(2024, 7, 31)), ranges[1].EndDate);
             }
             else
             {
                 Assert.Equal(3, ranges.Count);
                 Assert.Equal(new DateTime(2024, 5, 1), ranges[0].StartDate);
-                Assert.Equal(new DateTime(2024, 5, 31), ranges[0].EndDate);
+                Assert.Equal(EndOfDay(new DateTime(2024, 5, 31)), ranges[0].EndDate);
                 Assert.Equal(new DateTime(2024, 6, 1), ranges[1].StartDate);
-                Assert.Equal(new DateTime(2024, 6, 30), ranges[1].EndDate);
+                Assert.Equal(EndOfDay(new DateTime(2024, 6, 30)), ranges[1].EndDate);
                 Assert.Equal(new DateTime(2024, 7, 1), ranges[2].StartDate);
-                Assert.Equal(new DateTime(2024, 7, 31), ranges[2].EndDate);
+                Assert.Equal(EndOfDay(new DateTime(2024, 7, 31)), ranges[2].EndDate);
             }
 
             Assert.All(ranges, r => Assert.True(r.StartDate <= r.EndDate));
