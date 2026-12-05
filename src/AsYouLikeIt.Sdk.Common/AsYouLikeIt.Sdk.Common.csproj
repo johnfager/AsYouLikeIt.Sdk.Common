@@ -33,9 +33,10 @@
 		<EmbedAllSources>true</EmbedAllSources>
 		<Deterministic>true</Deterministic>
 
-		<!-- Fail the build when a release breaks the API of the last published version without a major bump.
-		     PackageValidationBaselineVersion is set once 5.0.0 is on nuget.org. -->
+		<!-- Fail the build when a change breaks the API of the last published version.
+		     For a planned major release, raise the baseline after that release ships. -->
 		<EnablePackageValidation>true</EnablePackageValidation>
+		<PackageValidationBaselineVersion>5.0.0</PackageValidationBaselineVersion>
 	</PropertyGroup>
 
 	<ItemGroup>
